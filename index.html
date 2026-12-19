@@ -163,7 +163,7 @@ const CARTA = [
    {n:"Consomé ranchero", p:100, d:"Caldo de pollo con arroz, verduras y hierbas.", i:"consome"},
    {n:"Caldo tlalpeño", p:100, d:"Caldo de pollo con garbanzo, verduras, chile chipotle y aguacate.", i:"tlalpeno"}]},
   {id:"carnes", t:"Carnes", platos:[
-   {n:"Parrillada de mi Pueblo", p:670, d:"Surtido de carnes asadas para compartir.", i:"parrillada"},
+   {n:"Parrillada de mi Pueblo", p:670, d:"700 gramos de carne. Surtido de carnes asadas para compartir.", i:"parrillada"},
    {n:"Tasajo Camino al Cielo", p:160, d:"Carne de res en corte delgado, asada a la parrilla.", i:"tasajo"},
    {n:"Carne asada mixta", p:230, d:"Combinación de carnes asadas a la parrilla.", i:"mixta"},
    {n:"Carne asada", p:200, d:"Carne de res asada a la parrilla.", i:"asada"},
@@ -218,7 +218,7 @@ const CARTA = [
    {n:"Papas fritas", p:60, d:"", i:"papas"},
    {n:"Orden de pan", p:35, d:"", i:"pan"},
    {n:"Orden de frijoles", p:30, d:"", i:"frijoles"},
-   {n:"Orden de tortillas", p:35, d:"", i:"tortillas"}]}
+   {n:"Orden de tortillas", p:35, d:"", i:"tortillas"}, {n:"Orden de totopos", p:30, d:"Con queso y crema.", i:"totopos"}]}
  ]}
 ];
 
@@ -295,7 +295,7 @@ const D={
  club:()=>l("M16 98H104",K,4)+[[36,0],[80,1]].map(([x])=>p(`M${x-22} 92L${x} 44L${x+22} 92Z`,T)+l(`M${x-16} 80H${x+16}`,R,4)+l(`M${x-11} 70H${x+11}`,V,4)+l(`M${x-6} 60H${x+6}`,Y,4)+l(`M${x} 44V28`,K,2)+c(x,27,4,V)).join(""),
  sandwich:()=>l("M16 98H104",K,4)+p("M26 60Q26 40 60 40T94 60Z",T)+l("M28 66q8 8 16 0t16 0t16 0t16 0",V,6)+`<rect x="26" y="72" width="68" height="6" rx="3" fill="${P}"/><rect x="26" y="80" width="68" height="13" rx="6" fill="${T}"/>`,
  guacamole:()=>tazon("#8DB255",c(48,54,4,R)+c(70,50,4,R)+c(62,72,4,R)+c(52,70,3,W)+c(74,64,3,W)+c(60,56,3,W)+hierba([[44,64],[66,60],[58,46],[78,74]])+totopo(90,40,30)+totopo(28,44,-30)),
- frijoles:()=>tazon(Z,[[46,50,20],[62,46,80],[76,56,140],[50,66,60],[66,66,10],[60,80,110],[78,74,40]].map(([x,y,r])=>el(x,y,6,4,"#8A4B34",r)).join("")+c(60,57,4,C)),
+ totopos:()=>plato([[42,50,10],[60,44,60],[78,52,-20],[46,70,100],[66,66,30],[80,72,170],[58,80,-40]].map(a=>totopo(...a)).join("")+l(crema,W,4)+[[50,56],[66,50],[56,68],[74,66],[64,80]].map(([x,y])=>c(x,y,2.4,C)).join("")), frijoles:()=>tazon(Z,[[46,50,20],[62,46,80],[76,56,140],[50,66,60],[66,66,10],[60,80,110],[78,74,40]].map(([x,y,r])=>el(x,y,6,4,"#8A4B34",r)).join("")+c(60,57,4,C)),
  frijolt:()=>tazon(Z,[[50,60],[60,52],[70,62],[58,70],[66,76]].map(([x,y])=>g(x,y,x*3,1,'<rect x="-4" y="-4" width="8" height="8" rx="1" fill="#fff"/>')).join("")+totopo(88,44,30)+totopo(30,48,-25)+totopo(60,26,5)),
  papas:()=>[[38,-12],[46,-6],[54,-2],[62,2],[70,6],[78,12]].map(([x,r],i)=>`<rect x="${x-4}" y="${22+i%2*8}" width="8" height="54" rx="2" fill="${i%2?Y:S}" transform="rotate(${r} ${x} 80)"/>`).join("")+p("M30 54Q60 68 90 54L82 102H38Z",R)+c(60,82,9,C),
  pan:()=>p("M22 62H98L88 98H32Z",Bc)+l("M28 74H92M32 86H88",Z,2.4)+[[40,54,-20],[62,48,6],[84,56,22]].map(([x,y,r])=>g(x,y,r,1,el(0,0,19,12,"#D9913D")+l("M-9 -4l4 8M0 -5l4 9M9 -4l3 6",T,2.4))).join("")+p("M22 62H98L96 70H24Z",Z),
